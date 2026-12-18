@@ -14,6 +14,11 @@ It runs as an Azure Container Apps job that starts when a message lands on the q
 
 `from` is optional: it changes an earlier design instead of starting a new one.
 
+Each design gets one Brickwright run. If the build is valid but uses parts outside the allowed list
+(`parts.py`), one short follow-up swaps just those parts. Nothing is retried automatically: a failed
+design is marked `failed` and someone decides whether to try again. Everything stays within
+`BUDGET_PER_DESIGN`.
+
 Results go to `<container>/<id>/`: `status.json` (state, attempts, cost), `build.ldr`, and
 `record.tar.gz` (Brickwright's full record, used by later changes).
 
@@ -27,7 +32,7 @@ Results go to `<container>/<id>/`: `status.json` (state, attempts, cost), `build
 | `BLOB_CONTAINER` | container for results (default `designs`) |
 | `AZURE_CLIENT_ID` | client id of the managed identity used for storage |
 | `DEFAULT_MODEL` | default `claude-opus-5-5` |
-| `MAX_COST_PER_RUN` | USD cap per Brickwright run (default 3) |
+| `BUDGET_PER_DESIGN` | USD budget for one design, all runs included (default 1.50) |
 
 ## Image
 
